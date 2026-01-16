@@ -1,0 +1,39 @@
+scanner:
+  context_lines: 12
+  max_candidates: 200
+
+keywords:
+  # 先做本地召回：不要求完全准确，Gemini 会再精排（可选）
+  common:
+    - send
+    - sendto
+    - write
+    - publish
+    - emit
+    - dispatch
+    - push
+    - post
+    - request
+    - produce
+  cpp_extra:
+    - ::send
+    - ::sendto
+    - grpc
+    - kafka
+    - zmq
+    - mq
+    - websocket
+  python_extra:
+    - requests.
+    - socket.
+    - sendall
+    - publish
+
+injector:
+  helper_mark_begin: "=== DELAY_INJECTOR_BEGIN ==="
+  helper_mark_end: "=== DELAY_INJECTOR_END ==="
+  injected_line_prefix: "// DELAY_INJECTOR:"
+
+gemini:
+  model: "gemini-2.5-flash"
+  enabled_default: true
